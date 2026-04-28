@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Cell Site Calibration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #006AFF;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .domain-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #006AFF;
+        }
+        
+        .selected-domain {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #006AFF;
+        }
+        
+        .selected-domain h2 {
+            color: #006AFF;
+            font-size: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: #006AFF;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        button {
+            background: #006AFF;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background: #0056CC;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .questions-section {
+            display: none;
+        }
+        
+        .questions-section.active {
+            display: block;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .success-message.active {
+            display: block;
+        }
+        
+        .success-message h3 {
+            margin-bottom: 15px;
+            color: #155724;
+        }
+        
+        .success-message p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .success-message strong {
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Block Cell Site Calibration Form</h1>
+        <p class="subtitle">Complete the calibration assessment for the selected domain</p>
+        
+        <div class="domain-section">
+            <label for="domain">Select Domain *</label>
+            <select id="domain" required>
+                <option value="">-- Select a Domain --</option>
+                <option value="Fake Account">Fake Account</option>
+                <option value="Buyer Fraud">Buyer Fraud</option>
+                <option value="GMGB">GMGB</option>
+                <option value="Transfer">Transfer</option>
+                <option value="ACH">ACH</option>
+                <option value="Payroll">Payroll</option>
+                <option value="Scams">Scams</option>
+                <option value="Sq Card">Sq Card</option>
+                <option value="SSP">SSP</option>
+            </select>
+        </div>
+        
+        <div class="questions-section" id="questionsSection">
+            <div class="selected-domain">
+                <h2>Domain: <span id="selectedDomainName"></span></h2>
+            </div>
+            
+            <form id="calibrationForm">
+                <div class="form-group">
+                    <label for="q1">1. What is your decision on this case? *</label>
+                    <select id="q1" required>
+                        <option value="">-- Select Decision --</option>
+                        <option value="Clear (*comment, *tips)">Clear (*comment, *tips)</option>
+                        <option value="Clear + Escalate*">Clear + Escalate*</option>
+                        <option value="Paying Self*">Paying Self*</option>
+                        <option value="Account Freeze (Send SSP)">Account Freeze (Send SSP)</option>
+                        <option value="Payment Level Hold (PLH)*">Payment Level Hold (PLH)*</option>
+                        <option value="Confirmed Buyer Fraud (CBF)">Confirmed Buyer Fraud (CBF)</option>
+                        <option value="Deactivate (DA) for 90 days (D90)">Deactivate (DA) for 90 days (D90)</option>
+                        <option value="ATO">ATO</option>
+                        <option value="Other or Escalate Case (Policy or Credit Risk)*">Other or Escalate Case (Policy or Credit Risk)*</option>
+                        <option value="Unsure (use as a last resort)">Unsure (use as a last resort)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q2">2. Provide links to web presence found (merchant/buyer if applicable)</label>
+                    <textarea id="q2" placeholder="Enter web presence links..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q3">3. What are your Regulator Observations?</label>
+                    <textarea id="q3" placeholder="Enter your observations..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q4">4. Please state the Green or Red flags & Escalation notes</label>
+                    <textarea id="q4" placeholder="Enter flags and notes..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q5">5. Please select the concern with the account. (if applicable) *</label>
+                    <select id="q5" required>
+                        <option value="">-- Select Concern --</option>
+                        <option value="N/A">N/A</option>
+                        <option value="Buyer Fraud">Buyer Fraud</option>
+                        <option value="Fake Business">Fake Business</option>
+                        <option value="Fake Business Scam">Fake Business Scam</option>
+                        <option value="GMGB">GMGB</option>
+                        <option value="Heavy Concentration">Heavy Concentration</option>
+                        <option value="Known Fraud">Known Fraud</option>
+                        <option value="Linked Frozen User">Linked Frozen User</option>
+                        <option value="Merchant Fraud">Merchant Fraud</option>
+                        <option value="TOSV">TOSV</option>
+                        <option value="ATOINV">ATOINV</option>
+                        <option value="Credit Risk Risky Product">Credit Risk Risky Product</option>
+                        <option value="Credit Risk Bad Business">Credit Risk Bad Business</option>
+                        <option value="Credit Risk Presale">Credit Risk Presale</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>6. Please select the signals associated with the account. (If applicable)</label>
+                    <div class="checkbox-group" id="signalsCheckboxes">
+                        <div class="checkbox-item"><input type="checkbox" id="sig_na" value="N/A"><label for="sig_na">N/A</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_add" value="Additional Sq Account"><label for="sig_add">Additional Sq Account</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_bad" value="Bad Docs"><label for="sig_bad">Bad Docs</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_cc" value="CC Stolen"><label for="sig_cc">CC Stolen</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_cb" value="Chargebacks"><label for="sig_cb">Chargebacks</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_dec" value="Declines"><label for="sig_dec">Declines</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_dor" value="Dormant"><label for="sig_dor">Dormant</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_email" value="Emailage"><label for="sig_email">Emailage</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_exp" value="Explanation"><label for="sig_exp">Explanation</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_fail" value="Failed Debit"><label for="sig_fail">Failed Debit</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_cnp" value="High CNP"><label for="sig_cnp">High CNP</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_gpv" value="High GPV"><label for="sig_gpv">High GPV</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_risk" value="High Risk Goods Service"><label for="sig_risk">High Risk Goods Service</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_tips" value="High Tips"><label for="sig_tips">High Tips</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_idcc" value="IDCC"><label for="sig_idcc">IDCC</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_ids" value="ID Stolen"><label for="sig_ids">ID Stolen</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_int" value="International Cards"><label for="sig_int">International Cards</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_lex" value="Lexis Nexis Phone"><label for="sig_lex">Lexis Nexis Phone</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_lfu" value="LFU"><label for="sig_lfu">LFU</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_mix" value="Mixed WP"><label for="sig_mix">Mixed WP</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_zip" value="Multiple Zip"><label for="sig_zip">Multiple Zip</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_neg" value="Negative WP"><label for="sig_neg">Negative WP</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_nowp" value="No Web Presence"><label for="sig_nowp">No Web Presence</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_oos" value="OOS Card"><label for="sig_oos">OOS Card</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_other" value="Other"><label for="sig_other">Other</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_loc" value="Payment Location"><label for="sig_loc">Payment Location</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_spike" value="Payment Spike"><label for="sig_spike">Payment Spike</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_time" value="Payment Time"><label for="sig_time">Payment Time</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_ref" value="Refunds"><label for="sig_ref">Refunds</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_rep" value="Repeat Cards"><label for="sig_rep">Repeat Cards</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_shared" value="Shared CC"><label for="sig_shared">Shared CC</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_tosv" value="TOSV"><label for="sig_tosv">TOSV</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_tlo" value="TLO Credit"><label for="sig_tlo">TLO Credit</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_crim" value="TLO Criminal Record"><label for="sig_crim">TLO Criminal Record</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_txn" value="Txn Acceleration"><label for="sig_txn">Txn Acceleration</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_wp" value="Web Presence"><label for="sig_wp">Web Presence</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_met" value="Met in Person"><label for="sig_met">Met in Person</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_new" value="New Client"><label for="sig_new">New Client</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_buyer" value="Buyer CH Relations"><label for="sig_buyer">Buyer CH Relations</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="sig_details" value="Buyer Details"><label for="sig_details">Buyer Details</label></div>
+                    </div>
+                </div>
+                
+                <button type="submit">Submit Calibration</button>
+            </form>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <h3>✓ Calibration Submitted Successfully!</h3>
+            <div id="submissionSummary"></div>
+        </div>
+    </div>
+    
+    <script>
+        const domainSelect = document.getElementById('domain');
+        const questionsSection = document.getElementById('questionsSection');
+        const selectedDomainName = document.getElementById('selectedDomainName');
+        const calibrationForm = document.getElementById('calibrationForm');
+        const successMessage = document.getElementById('successMessage');
+        const submissionSummary = document.getElementById('submissionSummary');
+        
+        domainSelect.addEventListener('change', function() {
+            if (this.value) {
+                selectedDomainName.textContent = this.value;
+                questionsSection.classList.add('active');
+                successMessage.classList.remove('active');
+                calibrationForm.reset();
+            } else {
+                questionsSection.classList.remove('active');
+            }
+        });
+        
+        calibrationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const selectedSignals = Array.from(document.querySelectorAll('#signalsCheckboxes input[type="checkbox"]:checked'))
+                .map(cb => cb.value);
+            
+            const formData = {
+                domain: domainSelect.value,
+                decision: document.getElementById('q1').value,
+                webPresence: document.getElementById('q2').value,
+                observations: document.getElementById('q3').value,
+                flags: document.getElementById('q4').value,
+                concern: document.getElementById('q5').value,
+                signals: selectedSignals
+            };
+            
+            let summaryHTML = `
+                <p><strong>Domain:</strong> ${formData.domain}</p>
+                <p><strong>Decision:</strong> ${formData.decision}</p>
+                <p><strong>Web Presence:</strong> ${formData.webPresence || 'N/A'}</p>
+                <p><strong>Regulator Observations:</strong> ${formData.observations || 'N/A'}</p>
+                <p><strong>Green/Red Flags:</strong> ${formData.flags || 'N/A'}</p>
+                <p><strong>Account Concern:</strong> ${formData.concern}</p>
+                <p><strong>Associated Signals:</strong> ${formData.signals.length > 0 ? formData.signals.join(', ') : 'None selected'}</p>
+            `;
+            
+            submissionSummary.innerHTML = summaryHTML;
+            successMessage.classList.add('active');
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            console.log('Form submitted:', formData);
+        });
+    </script>
+</body>
+</html>
